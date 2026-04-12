@@ -142,6 +142,7 @@ Wichtig dabei:
 - kein eigener Container-Runner
 - `ubuntu-latest` als GitHub-hosted Runner
 - `mise` als gemeinsame Versionsquelle für lokale Entwicklung und CI
+- `mise` wird in GitHub Actions explizit per `curl https://mise.run | sh` installiert
 - `pnpm`-, Maven- und lokaler Nx-Cache ohne `Nx Cloud`
 
 Der Workflow trennt zwei Fälle:
@@ -158,5 +159,18 @@ Der Workflow trennt zwei Fälle:
     - `backend:build`
     - `frontend:test`
     - `frontend:build`
+
+Zusätzlich sind Pfadfilter aktiv. Dadurch laufen diese Jobs nur dann, wenn sich für Build, Test oder Tooling relevante Dateien ändern, zum Beispiel:
+
+- `.github/workflows/ci.yml`
+- `.mise.toml`
+- `package.json`
+- `pnpm-lock.yaml`
+- `pom.xml`
+- `apps/backend/**`
+- `apps/frontend/**`
+- `libs/backend-lib/**`
+
+Reine Doku-Änderungen außerhalb dieser Bereiche lösen damit keine unnötigen CI-Läufe aus.
 
 Aktuell liegt das Repo noch auf `main`. Der Workflow unterstützt zusätzlich `master`, damit ein späterer Wechsel des Default-Branches keinen weiteren Umbau der CI-Datei erzwingt.

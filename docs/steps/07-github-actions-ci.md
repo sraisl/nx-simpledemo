@@ -36,6 +36,7 @@ env NX_DAEMON=false mise exec -- pnpm nx affected -t test --base=<pr-base-sha> -
 ```
 
 Damit bleiben die Prüfungen schnell und orientieren sich an den tatsächlich betroffenen Projekten.
+Zusätzlich reagieren die Trigger nur auf CI-relevante Dateien, damit reine Doku-Änderungen keinen unnötigen Lauf erzeugen.
 
 ### Pushes auf den Integrationsbranch
 
@@ -58,11 +59,18 @@ Das ist bewusst kein `affected`-Lauf, sondern ein vollständiger Integrationsche
 Der Workflow verwendet:
 
 - `actions/checkout@v4` mit `fetch-depth: 0`, damit `nx affected` echte Git-Vergleiche durchführen kann
-- `jdx/mise-action@v3`, damit die Versionen aus `.mise.toml` installiert werden
+- eine explizite `mise`-Installation per `curl https://mise.run | sh`
 - `actions/cache@v4` für:
   - den `pnpm`-Store
   - das lokale Maven-Repository
   - den lokalen Nx-Cache unter `.nx/cache`
+
+Nach der Installation ergänzt der Workflow:
+
+- `$HOME/.local/share/mise/bin`
+- `$HOME/.local/share/mise/shims`
+
+zum `GITHUB_PATH`, damit die in `.mise.toml` definierten Tools direkt verfügbar sind.
 
 `Nx Cloud` bleibt dabei weiterhin deaktiviert.
 
@@ -74,6 +82,27 @@ Damit die CI sofort funktioniert und ein späterer Branch-Wechsel nicht erneut d
 
 - `main`
 - `master`
+
+## Pfadfilter
+
+Die Trigger sind zusätzlich mit `paths` eingeschränkt. Das bedeutet:
+
+- Änderungen an reinen Dokumentationsdateien außerhalb des CI- und Projekt-Setups starten keine Pipeline
+- Änderungen an Build-, Tooling- und Projektdateien starten die Pipeline weiterhin zuverlässig
+
+Wichtige eingeschlossene Pfade sind:
+
+- `.github/workflows/ci.yml`
+- `.mise.toml`
+- `.npmrc`
+- `package.json`
+- `pnpm-lock.yaml`
+- `nx.json`
+- `tsconfig.base.json`
+- `pom.xml`
+- `apps/backend/**`
+- `apps/frontend/**`
+- `libs/backend-lib/**`
 
 ## Ergebnis
 

@@ -5,10 +5,34 @@ on:
     branches:
       - main
       - master
+    paths:
+      - '.github/workflows/ci.yml'
+      - '.mise.toml'
+      - '.npmrc'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'nx.json'
+      - 'tsconfig.base.json'
+      - 'pom.xml'
+      - 'apps/backend/**'
+      - 'apps/frontend/**'
+      - 'libs/backend-lib/**'
   push:
     branches:
       - main
       - master
+    paths:
+      - '.github/workflows/ci.yml'
+      - '.mise.toml'
+      - '.npmrc'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'nx.json'
+      - 'tsconfig.base.json'
+      - 'pom.xml'
+      - 'apps/backend/**'
+      - 'apps/frontend/**'
+      - 'libs/backend-lib/**'
 
 permissions:
   contents: read
@@ -85,10 +109,10 @@ jobs:
           fetch-depth: 0
 
       - name: Install mise toolchain
-        uses: jdx/mise-action@v3
-        with:
-          install: true
-          cache: true
+        run: |
+          curl https://mise.run | sh
+          echo "$HOME/.local/share/mise/bin" >> $GITHUB_PATH
+          echo "$HOME/.local/share/mise/shims" >> $GITHUB_PATH
 
       - name: Resolve pnpm store path
         id: pnpm-store
