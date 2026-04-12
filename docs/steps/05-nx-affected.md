@@ -1,4 +1,4 @@
-# Schritt 05: Nx affected vorbereiten
+# Schritt 05: Nx affected einführen
 
 ## Ziel
 
@@ -12,7 +12,7 @@ Das Repository wurde lokal initialisiert:
 git init
 ```
 
-Damit ist die technische Grundlage geschaffen, um später Vergleiche wie `base -> head` auszuwerten.
+Damit ist die technische Grundlage vorhanden, um Vergleiche wie `base -> head` direkt auszuwerten.
 
 ## Warum war das vorher nicht sinnvoll?
 

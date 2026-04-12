@@ -2,15 +2,15 @@
 
 ## Ziel
 
-In diesem Schritt entsteht die erste fachliche JVM-Komponente des Monorepos: `backend-lib`. Sie ist eine Kotlin-basierte Maven-Library mit Spring-Boot-Autokonfiguration und liefert strukturierte Demo-Daten, die das spätere Backend direkt als Bean verwenden kann.
+In diesem Schritt entsteht die erste fachliche JVM-Komponente des Monorepos: `backend-lib`. Sie ist eine Kotlin-basierte Maven-Library mit Spring-Boot-Autokonfiguration und liefert strukturierte Demo-Daten, die das vorhandene Backend direkt als Bean verwenden kann.
 
 ## Warum die Library zuerst?
 
-- sie bildet die fachliche Grundlage für das spätere Backend
-- sie reduziert spätere Duplikation im Backend
+- sie bildet die fachliche Grundlage für das Backend
+- sie reduziert Duplikation im Backend
 - sie liefert bereits jetzt ein sinnvolles, frontend-taugliches Datenmodell
 
-Damit greifen die späteren Projekte logisch ineinander:
+Damit greifen die vorhandenen Projekte logisch ineinander:
 
 - `backend-lib` liefert Daten und Logik
 - `backend` exponiert diese Daten per REST
@@ -33,10 +33,10 @@ Folgende neue Bausteine wurden angelegt:
 
 ## Fachlicher Inhalt der Library
 
-Die Library stellt ein kleines, aber später gut nutzbares Modell bereit:
+Die Library stellt ein kleines, aber gut nutzbares Modell bereit:
 
 - `DemoOverview`
-  - oberstes Objekt für den späteren API-Response
+  - oberstes Objekt für den API-Response
 - `DemoMetric`
   - kleine Kennzahlen für das Frontend
 - `DemoHighlight`
@@ -44,7 +44,7 @@ Die Library stellt ein kleines, aber später gut nutzbares Modell bereit:
 - `DemoOverviewService`
   - erzeugt einen vollständigen Demo-Payload
 
-Die Daten sind absichtlich so gewählt, dass das spätere React-Frontend mehr als nur eine flache Textliste anzeigen kann.
+Die Daten sind absichtlich so gewählt, dass das vorhandene React-Frontend mehr als nur eine flache Textliste anzeigen kann.
 
 ## Spring-Boot-Integration
 
@@ -54,7 +54,7 @@ Statt die Library nur als lose Kotlin-Klassen abzulegen, wurde sie Spring-Boot-f
 - `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`
   bindet die Autokonfiguration an Spring Boot
 
-Das spätere Backend muss dadurch nur noch die Dependency auf `backend-lib` einbinden und kann den Service direkt injizieren.
+Dadurch muss das Backend nur noch die Dependency auf `backend-lib` einbinden und kann den Service direkt injizieren.
 
 ## Nx-Integration
 
@@ -94,4 +94,4 @@ Erwartetes Ergebnis:
 
 ## Ergebnis nach Schritt 02
 
-Das Monorepo enthält jetzt eine erste echte Fachkomponente auf der JVM-Seite. Sie ist bereits sauber in Nx integriert, über Maven baubar, mit Spring Boot kompatibel und inhaltlich so vorbereitet, dass das spätere Backend sie ohne Zusatzlogik weiterreichen kann.
+Das Monorepo enthält nach diesem Schritt eine erste echte Fachkomponente auf der JVM-Seite. Sie ist sauber in Nx integriert, über Maven baubar, mit Spring Boot kompatibel und wird vom heutigen Backend ohne Zusatzlogik weitergereicht.

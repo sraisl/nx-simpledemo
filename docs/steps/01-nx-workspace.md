@@ -2,7 +2,7 @@
 
 ## Ziel
 
-Wir erstellen die Monorepo-Grundlage für das spätere Beispielprojekt. In diesem Schritt entsteht bewusst nur ein leerer Nx-Workspace ohne Frontend, Backend oder Library.
+Wir erstellen die Monorepo-Grundlage des Demo-Projekts. Zu diesem Zeitpunkt entsteht bewusst nur ein leerer Nx-Workspace ohne Frontend, Backend oder Library.
 
 ## Festgelegte Versionen
 
@@ -97,4 +97,4 @@ Erwartetes Ergebnis:
 
 ## Ergebnis nach Schritt 01
 
-Das Repository enthält jetzt ein sauberes, lokales Nx-Grundgerüst auf LTS-Basis. Darauf können wir in den nächsten Schritten gezielt zuerst die React-Anwendung und danach die Spring-Boot-Projekte aufsetzen.
+Das Repository enthält nach diesem Schritt ein sauberes, lokales Nx-Grundgerüst auf LTS-Basis. Auf diesem Fundament bauen die heute vorhandenen Projekte `backend-lib`, `backend` und `frontend` auf.
