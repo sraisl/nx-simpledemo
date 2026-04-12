@@ -36,6 +36,7 @@ Das Demo-Repository ist funktional aufgebaut und enthält bereits alle geplanten
 - [04 - Frontend-App erstellen](docs/steps/04-frontend.md)
 - [05 - Nx affected vorbereiten](docs/steps/05-nx-affected.md)
 - [06 - Lokalen Dev-Workflow nutzen](docs/steps/06-local-dev-workflow.md)
+- [07 - GitHub Actions CI einrichten](docs/steps/07-github-actions-ci.md)
 
 ## Build-Reihenfolge
 
@@ -131,3 +132,31 @@ env NX_DAEMON=false mise exec -- pnpm nx run backend:test --outputStyle=stream
 env NX_DAEMON=false mise exec -- pnpm nx run backend:integration-test --outputStyle=stream
 env NX_DAEMON=false mise exec -- pnpm nx affected -t build --base=HEAD~1 --head=HEAD
 ```
+
+## GitHub Actions CI
+
+Für die CI ist jetzt ein GitHub-Actions-Workflow unter `.github/workflows/ci.yml` vorhanden.
+
+Wichtig dabei:
+
+- kein eigener Container-Runner
+- `ubuntu-latest` als GitHub-hosted Runner
+- `mise` als gemeinsame Versionsquelle für lokale Entwicklung und CI
+- `pnpm`-, Maven- und lokaler Nx-Cache ohne `Nx Cloud`
+
+Der Workflow trennt zwei Fälle:
+
+- Pull Requests gegen `main` oder `master`
+  - `affected build`
+  - `affected test`
+- Pushes auf `main` oder `master`
+  - vollständiger `latest`-Lauf mit
+    - `backend-lib:test`
+    - `backend-lib:build`
+    - `backend:test`
+    - `backend:integration-test`
+    - `backend:build`
+    - `frontend:test`
+    - `frontend:build`
+
+Aktuell liegt das Repo noch auf `main`. Der Workflow unterstützt zusätzlich `master`, damit ein späterer Wechsel des Default-Branches keinen weiteren Umbau der CI-Datei erzwingt.
