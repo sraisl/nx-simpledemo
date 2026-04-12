@@ -15,15 +15,18 @@ Rahmenbedingungen:
 
 ## Aktueller Stand
 
-Bisher ist nur die Monorepo-Grundlage eingerichtet:
+Das Demo-Repository ist funktional aufgebaut und enthält bereits alle geplanten Hauptbausteine:
 
-- leerer `Nx`-Workspace
 - `Node 22 LTS`, `pnpm 10`, `Java 21 LTS`, `Maven 3.9.x` per `.mise.toml`
+- `Nx`-Workspace ohne `Nx Cloud`
 - `backend-lib` als Spring-Boot-/Kotlin-/Maven-Library im Verzeichnis `libs/backend-lib`
 - `backend` als Spring-Boot-/Kotlin-/Maven-App im Verzeichnis `apps/backend`
 - `backend` hat eine Nx-`implicitDependencies`-Beziehung zu `backend-lib`
 - `frontend` als React-/TypeScript-/Vite-App im Verzeichnis `apps/frontend`
 - `frontend` hat eine Nx-`implicitDependencies`-Beziehung zu `backend`
+- dokumentierte Build-Reihenfolge
+- dokumentierten `nx affected`-Workflow
+- dokumentierten lokalen Dev-Workflow
 
 ## Schritt-für-Schritt-Dokumentation
 
@@ -62,7 +65,7 @@ mise install
 mise exec -- pnpm nx --version
 ```
 
-Später werden wir Nx-Kommandos ebenfalls über `mise exec -- pnpm ...` ausführen, damit immer die Projektversionen genutzt werden.
+Nx-Kommandos sollten in diesem Repo ebenfalls über `mise exec -- pnpm ...` ausgeführt werden, damit immer die Projektversionen genutzt werden.
 
 ## Nx affected
 
