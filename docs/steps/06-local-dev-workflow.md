@@ -21,6 +21,7 @@ mise exec -- pnpm nx run backend:serve
 
 Was dabei passiert:
 
+- `backend-lib` wird zuerst in das lokale Maven-Repository installiert
 - Spring Boot startet lokal auf Port `8080`
 - die API ist anschließend unter `http://localhost:8080/api/demo/overview` erreichbar
 

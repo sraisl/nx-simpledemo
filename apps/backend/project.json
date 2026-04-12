@@ -29,7 +29,7 @@
     "serve": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "mise exec -- mvn -f pom.xml -pl apps/backend -am spring-boot:run"
+        "command": "mise exec -- mvn -f pom.xml -pl libs/backend-lib -am -B -DskipTests=true install && mise exec -- mvn -f apps/backend/pom.xml spring-boot:run"
       }
     },
     "clean": {

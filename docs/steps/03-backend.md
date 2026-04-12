@@ -79,6 +79,8 @@ Zusätzlich steht zum lokalen Start bereit:
 mise exec -- pnpm nx run backend:serve
 ```
 
+Dabei installiert der Target zuerst `backend-lib` in das lokale Maven-Repository und startet danach die Spring-Boot-App direkt aus `apps/backend`. Das vermeidet den typischen Fehler, dass `spring-boot:run` auf dem Parent-POM keine `main`-Klasse findet.
+
 ## Erwartetes Verhalten
 
 Nach erfolgreichem Start liefert das Backend:
