@@ -1,0 +1,29 @@
+{
+  "name": "backend-lib",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/backend-lib/src/main/kotlin",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{projectRoot}/target"],
+      "options": {
+        "command": "mise exec -- mvn -f libs/backend-lib/pom.xml -B -DskipTests package"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "outputs": ["{projectRoot}/target/surefire-reports"],
+      "options": {
+        "command": "mise exec -- mvn -f libs/backend-lib/pom.xml -B test"
+      }
+    },
+    "clean": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "mise exec -- mvn -f libs/backend-lib/pom.xml -B clean"
+      }
+    }
+  },
+  "tags": ["scope:backend", "type:library"]
+}

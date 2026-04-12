@@ -1,0 +1,88 @@
+# nx-simpledemo
+
+Ein schrittweise aufgebautes Nx-Monorepo-Beispiel mit diesen Zielprojekten:
+
+- `frontend`: React + TypeScript
+- `backend`: Spring Boot + Kotlin + Maven
+- `backend-lib`: Kotlin-/Spring-basierte Backend-Library mit Maven
+
+Rahmenbedingungen:
+
+- kein `Nx Cloud`
+- JavaScript/TypeScript-Tooling mit `pnpm`
+- lokale Werkzeugversionen per `mise`
+- konservative LTS-Basis statt bleeding edge
+
+## Aktueller Stand
+
+Bisher ist nur die Monorepo-Grundlage eingerichtet:
+
+- leerer `Nx`-Workspace
+- `Node 22 LTS`, `pnpm 10`, `Java 21 LTS`, `Maven 3.9.x` per `.mise.toml`
+- `backend-lib` als Spring-Boot-/Kotlin-/Maven-Library im Verzeichnis `libs/backend-lib`
+- `backend` als Spring-Boot-/Kotlin-/Maven-App im Verzeichnis `apps/backend`
+- `backend` hat eine Nx-`implicitDependencies`-Beziehung zu `backend-lib`
+- `frontend` als React-/TypeScript-/Vite-App im Verzeichnis `apps/frontend`
+- `frontend` hat eine Nx-`implicitDependencies`-Beziehung zu `backend`
+
+## Schritt-für-Schritt-Dokumentation
+
+- [01 - Nx-Workspace einrichten](docs/steps/01-nx-workspace.md)
+- [02 - Backend-Library erstellen](docs/steps/02-backend-lib.md)
+- [03 - Backend-App erstellen](docs/steps/03-backend.md)
+- [04 - Frontend-App erstellen](docs/steps/04-frontend.md)
+- [05 - Nx affected vorbereiten](docs/steps/05-nx-affected.md)
+
+## Build-Reihenfolge
+
+Die fachlich sinnvolle Reihenfolge ist:
+
+1. `backend-lib`
+2. `backend`
+3. `frontend`
+
+Warum:
+
+- `backend` braucht `backend-lib` als Maven-Dependency und fachliche Grundlage
+- `frontend` hängt in Nx implizit vom `backend` ab und nutzt dessen API
+
+Wichtig:
+
+- über die definierten Nx-Targets musst du diese Reihenfolge nicht manuell einhalten
+- `backend:build` baut `backend-lib` mit
+- `frontend:build` zieht zuerst `backend:build` nach und dadurch indirekt auch `backend-lib`
+
+## Wichtige Befehle
+
+Alle Befehle sollten mit den im Repo gepinnten Werkzeugen laufen:
+
+```sh
+mise install
+mise exec -- pnpm nx --version
+```
+
+Später werden wir Nx-Kommandos ebenfalls über `mise exec -- pnpm ...` ausführen, damit immer die Projektversionen genutzt werden.
+
+## Nx affected
+
+`nx affected` ist jetzt für dieses Repo sinnvoll nutzbar, weil ein lokales Git-Repository initialisiert wurde.
+
+Typische Beispiele:
+
+```sh
+env NX_DAEMON=false mise exec -- pnpm nx affected -t build --base=main --head=HEAD
+env NX_DAEMON=false mise exec -- pnpm nx affected -t test --base=main --head=HEAD
+env NX_DAEMON=false mise exec -- pnpm nx affected -t lint --base=main --head=HEAD
+```
+
+Solange es lokal noch keinen Branch `main` oder keinen passenden Vergleichspunkt gibt, kann stattdessen auch direkt gegen einen Commit oder gegen den aktuellen Arbeitsbaum gearbeitet werden, zum Beispiel:
+
+```sh
+env NX_DAEMON=false mise exec -- pnpm nx affected -t build --base=HEAD~1 --head=HEAD
+```
+
+In diesem Demo gilt dabei fachlich:
+
+- Änderungen an `libs/backend-lib` betreffen typischerweise auch `backend` und `frontend`
+- Änderungen an `apps/backend` betreffen typischerweise auch `frontend`
+- Änderungen an `apps/frontend` betreffen normalerweise nur `frontend`

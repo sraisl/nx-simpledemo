@@ -1,0 +1,43 @@
+{
+  "name": "backend",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/backend/src/main/kotlin",
+  "projectType": "application",
+  "implicitDependencies": ["backend-lib"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{projectRoot}/target"],
+      "options": {
+        "command": "mise exec -- mvn -f pom.xml -pl apps/backend -am -B -DskipTests=true -DskipUnitTests=true -DskipITs=true package"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "outputs": ["{projectRoot}/target/surefire-reports"],
+      "options": {
+        "command": "mise exec -- mvn -f pom.xml -pl apps/backend -am -B test"
+      }
+    },
+    "integration-test": {
+      "executor": "nx:run-commands",
+      "outputs": ["{projectRoot}/target/failsafe-reports"],
+      "options": {
+        "command": "mise exec -- mvn -f pom.xml -pl apps/backend -am -B -DskipUnitTests=true -DskipITs=false verify"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "mise exec -- mvn -f pom.xml -pl apps/backend -am spring-boot:run"
+      }
+    },
+    "clean": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "mise exec -- mvn -f pom.xml -pl apps/backend -am -B clean"
+      }
+    }
+  },
+  "tags": ["scope:backend", "type:application"]
+}

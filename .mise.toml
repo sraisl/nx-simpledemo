@@ -1,0 +1,5 @@
+[tools]
+node = "22.22.2"
+pnpm = "10.33.0"
+java = "temurin-21.0.10+7.0.LTS"
+maven = "3.9.13"
