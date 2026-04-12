@@ -141,6 +141,7 @@ Wichtig dabei:
 
 - kein eigener Container-Runner
 - `ubuntu-latest` als GitHub-hosted Runner
+- aktuelle GitHub-Actions-Majors für Checkout und Cache
 - `mise` als gemeinsame Versionsquelle für lokale Entwicklung und CI
 - `mise` wird in GitHub Actions explizit per `curl https://mise.run | sh` installiert
 - `pnpm`-, Maven- und lokaler Nx-Cache ohne `Nx Cloud`

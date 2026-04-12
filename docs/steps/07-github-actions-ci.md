@@ -58,9 +58,9 @@ Das ist bewusst kein `affected`-Lauf, sondern ein vollständiger Integrationsche
 
 Der Workflow verwendet:
 
-- `actions/checkout@v4` mit `fetch-depth: 0`, damit `nx affected` echte Git-Vergleiche durchführen kann
+- `actions/checkout@v6` mit `fetch-depth: 0`, damit `nx affected` echte Git-Vergleiche durchführen kann
 - eine explizite `mise`-Installation per `curl https://mise.run | sh`
-- `actions/cache@v4` für:
+- `actions/cache@v5` für:
   - den `pnpm`-Store
   - das lokale Maven-Repository
   - den lokalen Nx-Cache unter `.nx/cache`
