@@ -32,6 +32,7 @@ Bisher ist nur die Monorepo-Grundlage eingerichtet:
 - [03 - Backend-App erstellen](docs/steps/03-backend.md)
 - [04 - Frontend-App erstellen](docs/steps/04-frontend.md)
 - [05 - Nx affected vorbereiten](docs/steps/05-nx-affected.md)
+- [06 - Lokalen Dev-Workflow nutzen](docs/steps/06-local-dev-workflow.md)
 
 ## Build-Reihenfolge
 
@@ -86,3 +87,44 @@ In diesem Demo gilt dabei fachlich:
 - Änderungen an `libs/backend-lib` betreffen typischerweise auch `backend` und `frontend`
 - Änderungen an `apps/backend` betreffen typischerweise auch `frontend`
 - Änderungen an `apps/frontend` betreffen normalerweise nur `frontend`
+
+## Lokaler Dev-Workflow
+
+Empfohlene Reihenfolge für die lokale Entwicklung:
+
+1. Backend starten
+2. Frontend starten
+3. API und UI im Browser prüfen
+4. nach Änderungen gezielt `test`, `build` oder `nx affected` ausführen
+
+Backend starten:
+
+```sh
+mise exec -- pnpm nx run backend:serve
+```
+
+Frontend starten:
+
+```sh
+mise exec -- pnpm nx run frontend:serve
+```
+
+Danach sind typischerweise erreichbar:
+
+- Frontend: `http://localhost:4200`
+- Backend-API: `http://localhost:8080/api/demo/overview`
+
+Wichtig:
+
+- das Frontend ruft lokal `/api/demo/overview` auf
+- Vite proxyt `/api` standardmäßig zum Backend auf Port `8080`
+- deshalb reicht es im Browser, nur das Frontend unter `http://localhost:4200` zu öffnen
+
+Sinnvolle Prüfkommandos nach Änderungen:
+
+```sh
+env NX_DAEMON=false mise exec -- pnpm nx run frontend:test --outputStyle=stream
+env NX_DAEMON=false mise exec -- pnpm nx run backend:test --outputStyle=stream
+env NX_DAEMON=false mise exec -- pnpm nx run backend:integration-test --outputStyle=stream
+env NX_DAEMON=false mise exec -- pnpm nx affected -t build --base=HEAD~1 --head=HEAD
+```
